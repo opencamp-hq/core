@@ -38,10 +38,10 @@ func NewSMTPSender(cfg SMTPConfig) (*SMTPSender, error) {
 	}, nil
 }
 
-func (s SMTPSender) Send(cg *models.Campground, startDate, endDate string, sites models.Campsites) error {
+func (s SMTPSender) Send(recipient string, cg *models.Campground, startDate, endDate string, sites models.Campsites) error {
 	headers := make(map[string]string)
 	headers["From"] = s.cfg.Email
-	headers["To"] = s.cfg.Email
+	headers["To"] = recipient
 	headers["Subject"] = fmt.Sprintf("Good news, %s is available!", cg.Name)
 	headers["MIME-Version"] = "1.0"
 	headers["Content-Type"] = "text/html; charset=\"utf-8\""
@@ -65,7 +65,7 @@ func (s SMTPSender) Send(cg *models.Campground, startDate, endDate string, sites
 
 	auth := smtp.PlainAuth("", s.cfg.Email, s.cfg.Password, s.cfg.Host)
 	addr := fmt.Sprintf("%s:%s", s.cfg.Host, s.cfg.Port)
-	err = smtp.SendMail(addr, auth, s.cfg.Email, []string{s.cfg.Email}, buf.Bytes())
+	err = smtp.SendMail(addr, auth, s.cfg.Email, []string{recipient}, buf.Bytes())
 	if err != nil {
 		return err
 	}
