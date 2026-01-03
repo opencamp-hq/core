@@ -20,7 +20,7 @@ Simple Go library for interacting with the recreation.gov API.
 
 ### Search for a campground
 ```
-l := log15.New()
+l := slog.Default()
 c := client.New(l, 10*time.Second)
 campgrounds, err := c.Suggest("kirk creek")
 if err != nil {
@@ -41,7 +41,7 @@ fmt.Println(string(bytes))
 
 ### Check campground availability
 ```
-l := log15.New()
+l := slog.Default()
 c := client.New(l, 10*time.Second)
 
 sites, err := c.Availability("233116", "09-11-2023", "09-13-2023")
@@ -61,7 +61,7 @@ if len(sites) == 0 {
 
 ### Poll campground availability
 ```
-l := log15.New()
+l := slog.Default()
 c := client.New(l, 10*time.Second)
 ctx := context.Background()
 
@@ -79,7 +79,7 @@ for _, s := range sites {
 
 ### Retrieve campground data by ID
 ```
-l := log15.New()
+l := slog.Default()
 c := client.New(l, 10*time.Second)
 campground, err := c.SearchByID("233116")
 if err != nil {
