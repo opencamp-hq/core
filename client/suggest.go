@@ -34,6 +34,7 @@ func (c *Client) Suggest(query string) ([]*models.Campground, error) {
 	qp := url.Values{}
 	qp.Add("q", query)
 	qp.Add("geocoder", "true")
+	qp.Add("size", "10")
 
 	resp, err := c.Do(suggestEndpoint, qp)
 	if err != nil {

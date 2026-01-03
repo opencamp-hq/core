@@ -2,12 +2,11 @@ package client
 
 import (
 	"fmt"
-	"io/ioutil"
+	"io"
+	"log/slog"
 	"net/http"
 	"net/url"
 	"time"
-
-	"github.com/inconshreveable/log15"
 )
 
 const (
@@ -17,10 +16,10 @@ const (
 // Client is an HTTP client that interacts with the recreation.gov API.
 type Client struct {
 	client *http.Client
-	log    log15.Logger
+	log    *slog.Logger
 }
 
-func New(l log15.Logger, timeout time.Duration) *Client {
+func New(l *slog.Logger, timeout time.Duration) *Client {
 	return &Client{
 		client: &http.Client{
 			Timeout: timeout,
@@ -45,7 +44,7 @@ func (c *Client) Do(path string, queryParams url.Values) (*http.Response, error)
 
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		defer resp.Body.Close()
-		bytes, err := ioutil.ReadAll(resp.Body)
+		bytes, err := io.ReadAll(resp.Body)
 		if err != nil {
 			return nil, err
 		}
