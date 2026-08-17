@@ -68,7 +68,7 @@ Outer:
 	for siteName, dates := range availabilities {
 		var site *models.Campsite
 		start = initial
-		for !start.After(end) {
+		for start.Before(end) {
 			date := fmt.Sprintf("%sT00:00:00Z", start.Format("2006-01-02"))
 			if s, ok := dates[date]; ok {
 				c.log.Debug(fmt.Sprintf("Site %s available for %s", siteName, start.Format("2006-01-02")))
